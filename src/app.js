@@ -1,25 +1,25 @@
-const express = require("express")
+const express = require("express");
 
-const app= express();
+const app = express();
 
-app.use("/user", (req,res, next) => {
-    res.send({firstName: "Tabish" , lastName: "Mirza"})
+app.use("/admin", (req, res, next) => {
+  const token = "Tabish";
+  const authorized = token === "Tabish";
+  if (!authorized) {
+    res.send("Unauthorized access");
+  } else {
     next();
-},
-(req,res) => {
-    res.send({firstName: "Aashi" , lastName: "Khan"})
+  }
 });
 
-//app.post("/user", (req,res) => {
-//    res.send("Data send sucessfully")
-//});
+app.get("/admin/getAllData", (req, res) => {
+  res.send("Access Granted");
+}),
 
-//app.delete("/user", (req,res) => {
-//    res.send("Data deleted successfully")
-//});
+  app.get("/admin/deleteAllData", (req, res) => {
+    res.send("User Deleted")
+  });
 
-
-app.listen(3000 ,() => {
-    console.log("Welcome to the server");
-    
+app.listen(3000, () => {
+  console.log("Welcome to the server");
 });
