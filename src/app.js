@@ -1,19 +1,29 @@
 const express = require("express");
-
+const connectDB = require("./config/database");
 const app = express();
+const User = require("./models/user");
 
-app.get("/getUserData", (req, res, next) => {
-  throw new Error("ka=!@#$%^&*()")
-  res.send("Tata")
+app.post("/signup", async (req, res) => {
+  //Creating a user
+  const user = new User({
+    firstName: "Mohammad",
+    lastName: "Ali",
+    age: "50",
+    emailID: "mdali@gmail.com",
+    password: "ali  ",
+  });
+  await user.save();
+  res.send("User created successfully");
 });
 
-app.use("/", (err, req, res, next)=>{
-  if (err) {
-    res.status(500).send("Something went wrong")
-  }
-})
+connectDB()
+  .then(() => {
+    console.log("Database connected successfully");
+  })
+  .catch((err) => {
+    console.log("Database cannot be connected!!");
+  });
 
 app.listen(3000, () => {
   console.log("Welcome to the server");
 });
- 
