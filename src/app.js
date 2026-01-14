@@ -1,22 +1,17 @@
 const express = require("express");
 
 const app = express();
-const {adminAuth, userAuth} = require("../middlewares/auth.js");
 
-app.use("/admin", adminAuth);
-app.use("user", userAuth)
-
-app.get("/admin/getAllData", (req, res) => {
-  res.send("Access Granted");
-}),
-
-app.get("/user/yaya", userAuth, (req, res) => {
-  res.send("Access Granted");
+app.get("/getUserData", (req, res, next) => {
+  throw new Error("ka=!@#$%^&*()")
+  res.send("Tata")
 });
 
-  app.get("/admin/deleteAllData", (req, res) => {
-    res.send("User Deleted")
-  });
+app.use("/", (err, req, res, next)=>{
+  if (err) {
+    res.status(500).send("Something went wrong")
+  }
+})
 
 app.listen(3000, () => {
   console.log("Welcome to the server");
